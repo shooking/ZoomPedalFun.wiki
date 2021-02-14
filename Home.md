@@ -55,6 +55,8 @@ g200kg: https://github.com/g200kg/zoom-ms-utility
 
 SrMouraSilva: https://github.com/PedalController/PiPedalController
 
+SrMouraSilva: https://github.com/PedalController/MidiPedalController
+
 Decent editors:
 
 ToneLib: https://tonelib.net/
