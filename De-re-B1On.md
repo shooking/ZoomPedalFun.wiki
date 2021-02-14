@@ -23,7 +23,7 @@ I got into Midi in the early 1980s. 8 Bit computers provided an interesting way 
 
 ## What makes you think this can be done?
 
-A few years ago I got an AKAI Miniak. Love that synth. They didnt publish their Sysex. I reverse engineeredall but the Multi and published decoders on my Source Forge [MiniakTools](https://sourceforge.net/projects/miniaktools/) site.
+A few years ago I got an AKAI Miniak. Love that synth. They didnt publish their Sysex. I reverse engineered all but the Multi and published decoders on my Source Forge [MiniakTools](https://sourceforge.net/projects/miniaktools/) site.
 
 I then got into [Ctrlr](https://github.com/RomanKubiak/ctrlr) and ported this to the Raspberry Pi3 and later to the [Build Ctrlr on Pi4](https://www.youtube.com/watch?v=aUWCsPiz1Og&t=18s).
 
@@ -43,8 +43,7 @@ I have the code on my local Pi4. In Feb 2021 I created this github, pulled it lo
 
 I also draw you attention to other great works in this area:
 
-Barsik-Barbosik Zoom Firmware Editor: https://github.com/Barsik-Barbosik/Zoom-Fi
-rmware-Editor
+Barsik-Barbosik Zoom Firmware Editor: https://github.com/Barsik-Barbosik/Zoom-Firmware-Editor
 
 Mungewell's Zoom-zt2: https://github.com/mungewell/zoom-zt2
 
