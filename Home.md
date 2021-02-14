@@ -53,6 +53,8 @@ Jnonis/SixEight: https://www.thegearpage.net/board/index.php?threads/midi-contro
 
 g200kg: https://github.com/g200kg/zoom-ms-utility
 
+SrMouraSilva: https://github.com/PedalController/PiPedalController
+
 Decent editors:
 
 ToneLib: https://tonelib.net/
