@@ -39,6 +39,7 @@ FXM_Delete | F0 52 00 6E 64 03 00 ${hexFX} 01 00 00 00 00 00 F7 | | Deletes FX a
 FXM_ID | F0 52 00 6E 64 03 00 ${hexSlot} ${OnOff} ${hexFXValueLow} ${hexFXValueHigh} 00 ${hexGroupVal} 00 F7 | | Example (current) ./FXM_ID.sh 3 64 384 sets FX3 to Dual Comp. NOTE I am likely to change the definitions here. Look at the code for more details.
 GetAllFX | See Below | | Raw dump of FX's and their parameters on pedal.
 CaptureFXCycle.sh | See Below | | Iterates around the FX params. Quite neat.
+FXM_DelAndShiftLeft | F0 52 00 6E 64 03 00 0A 08 nn 00 00 00 00 F7 | | deletes FX in SLOT nn and left shits remaining FX
 
 # B1XFour Probe Sysex Strings
 
