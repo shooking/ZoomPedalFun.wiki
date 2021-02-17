@@ -3,7 +3,7 @@ So I discovered today two new (?) commands. I will document them in two separate
 ### SUMMARY
 
 F0 52 00 6E 64 03 00 0A 08 *nn* 00 00 00 00 F7
-deletes FX in SLOT *nn*  and left shits remaining FX
+deletes FX in SLOT *nn*  and left shifts remaining FX
 
 ### EXAMPLE - shift left
 
