@@ -37,7 +37,7 @@ GetPatchBankPgm | F0 52 00 6E 09 00 00 00 00 ${hexPatch} 00 f7 | f0 52 00 6e 08 
 FXM_OnOff | F0 52 00 6E 64 03 00 ${hexFX} 00 ${OnOff} 00 00 00 00 F7 | | 7th byte is FX slot 1 - 5 => 0 - 4, 9th byte is 0 for off, 1 for on.
 FXM_PN | F0 52 00 6E 64 03 00 ${hexFX} ${hexParam} ${hexValueLow} ${hexValueHigh} 00 00 00 F7 | | 8th byte is FX slot 1 - 5 => 0 - 4, 9th byte is parameter + 1, bytes 10 & 11 are low and high bytes of Parameter values. NOTE the parameter value is biased by 1. If you notice above parameter 00 controls the FX on/off state.
 FX_M1_M2_Values | F0 52 00 6E 64 02 ${hexFXStart} ${hexFXEnd} 00 F7 | | Returns an ASCII representation of FX params from Start to End. Best to call GetMoreData before hand to flush buffer.
-PatchVol | f0 52 00 65 31 06 00 vv 00 f7 | | vv is volume in hex
+PatchVol | f0 52 00 6e 64 03 00 0a 00 vv 00 00 00 00 f7 | | vv is volume in hex
 FXM_Delete | F0 52 00 6E 64 03 00 ${hexFX} 01 00 00 00 00 00 F7 | | Deletes FX at slot.
 FXM_ID | F0 52 00 6E 64 03 00 ${hexSlot} ${OnOff} ${hexFXValueLow} ${hexFXValueHigh} 00 ${hexGroupVal} 00 F7 | | Example (current) ./FXM_ID.sh 3 64 384 sets FX3 to Dual Comp. NOTE I am likely to change the definitions here. Look at the code for more details.
 GetAllFX | See Below | | Raw dump of FX's and their parameters on pedal.
