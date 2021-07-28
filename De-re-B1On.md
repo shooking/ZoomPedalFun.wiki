@@ -21,6 +21,7 @@ LoadPatch | C0 ${hexLow} | i.e. C0 15 | hexLow is one less than the physical pat
 GetCurrentPatch | F0 52 00 65 29 F7 | F0 52 00 65 28 ... data ... F7 | Returns current patch in raw format. More on this later
 GetPatch | F0 52 00 65 09 00 00 ${hexPatch} F7 | f0 52 00 65 08 ... | Returns given patch (value -1 as hex) in raw format
 FXM_OnOff | F0 52 00 65 31 (M-1) 00 (00 or 01) 00 F7 | | 6th byte is FX slot 1 - 5 => 0 - 4, 8th byte is 0 for off, 1 for on.
+FXM_ID | F0 52 00 65 31 (M-1) 01 xx xx F7 | | 6th byte is FX slot 1 - 5 => 0 - 4, 8th byte means FX, If we set next two to 00 we set bypass. BUT you have to move off/on to preset to see it. Not sure of other FXIDs yet.
 FXM_PN | F0 52 00 65 31 ${hexFX} ${hexParam} ${hexValueLow} ${hexValueHigh} F7 | | 6th byte is FX slot 1 - 5 => 0 - 4, 7th byte is parameter + 1, bytes 8 & 9 are low and high bytes of Parameter values
 PatchVol | f0 52 00 65 31 06 00 vv 00 f7 | FXM_PN 7 -1 vv | vv is volume in hex
 
