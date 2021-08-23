@@ -124,3 +124,32 @@ This does not appear to encode the origin of the patch
 ```
 00000000  f0 52 00 6e 28 00 50 54  43 46 74 01 00 00 00 01  |.R.n(.PTCFt.....|
 ```
+
+# How big is a bank?
+
+```
+pi@raspberrypi:~/Software/ZoomPedal $ more CheckBankSize.sh 
+export MIDI_DEV=`amidi -l | grep ZOOM | awk '{print $2}'`
+amidi -p ${MIDI_DEV} -S "f0 52 00 6e 44 f7" -r temp.bin -t 1 ; hexdump -C temp.bin
+
+pi@raspberrypi:~/Software/ZoomPedal $ ./CheckBankSize.sh 
+
+30 bytes read
+               [ NP] [ PS] [ NP] [ BS]
+f0 52 00 6e 43 32 00 78 05 32 00 0a 00 00 00 01 00 00 00 01 01 00 00 00 00 00 00 00 00 f7
+```
+In the above NP = Number of Patches. In B1XFour case this is 32 hex = 50
+PS = Patch size = 5 x 128 + 78 = 760. This is how many bytes you expect in an processed patch
+BS = Bank size = 0a = 10 so 10 patches in a bank, 50 in total, so 0 - 9, 10 - 19, 20 - 29, 30 - 39, 40 - 49 (decimal)
+
+For a B3n
+
+```
+               ----- ----- ----- ----- -----
+f0 52 00 6e 43 16 01 78 05 16 01 03 00 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 f7       
+```
+In the above NP = Number of Patches. In B3n case this is 01 16 (midi) hex = 1 x 128 + 16 + 6 = 150
+PS = Patch size = 5 x 128 + 78 = 760. This is how many bytes you expect in an processed patch
+BS = Bank size = 3, so 0, 1, 2 then you have to move to next increment.
+150 in total, so [0, 0 - 2], [1, 0 - 2], [2, 0 - 2] ...[49, 0 - 2]
+```
