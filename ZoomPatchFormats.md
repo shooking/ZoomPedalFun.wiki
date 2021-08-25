@@ -7,8 +7,16 @@ So one can use
 # Current Patch
 
 # 46 command
-Sending a `probeString="F0 52 00 6E 46 00 00 00 00 ${hexPatch} 00 F7"` returns a "45" sysex.
-
+Sending a
+```
+F0 52 00 6E 46 00 00 00 00 00 00 F7
+F0 52 00 6E 46 00 00 00 00 01 00 F7
+F0 52 00 6E 46 00 00 00 00 02 00 F7  <-- you flip modulo bankSize
+F0 52 00 6E 46 00 00 01 00 00 00 F7  <-- and incr the bank (patch / bankSize)
+F0 52 00 6E 46 00 00 01 00 01 00 F7
+F0 52 00 6E 46 00 00 01 00 02 00 F7
+```
+etc
 ```
 pi@raspberrypi:~/Software/ZoomPedal/Patches_45 $ for file in ascii_patch_*; do head -1 $file; done
                                LSB    C0
