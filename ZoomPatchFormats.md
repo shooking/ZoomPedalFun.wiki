@@ -161,3 +161,5 @@ PS = Patch size = 5 x 128 + 78 = 760. This is how many bytes you expect in an pr
 BS = Bank size = 3, so 0, 1, 2 then you have to move to next increment.
 150 in total, so [0, 0 - 2], [1, 0 - 2], [2, 0 - 2] ...[49, 0 - 2]
 ```
+
+For a real G3n pedal the returned patch size is 5 60 = 5 x 128 + 6 x 16 = 10 x 64 + 96 = 736.
