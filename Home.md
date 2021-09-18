@@ -43,19 +43,24 @@ I have the code on my local Pi4. In Feb 2021 I created this github, pulled it lo
 
 I also draw you attention to other great works in this area:
 
+
+(B1ON) zoom Effect Manager: https://www.reddit.com/r/zoommultistomp/comments/jcjk04/new_zoom_effect_manager_111/
+
 Barsik-Barbosik Zoom Firmware Editor: https://github.com/Barsik-Barbosik/Zoom-Firmware-Editor
 
 Mungewell's Zoom-zt2: https://github.com/mungewell/zoom-zt2
 
+G200kg: https://github.com/g200kg/zoom-ms-utility
+
 SysExTones g1on: https://github.com/SysExTones/g1on
-
-Jnonis/SixEight: https://www.thegearpage.net/board/index.php?threads/midi-control-of-zoom-g3-video.1033719/page-3
-
-g200kg: https://github.com/g200kg/zoom-ms-utility
 
 SrMouraSilva: https://github.com/PedalController/PiPedalController
 
-SrMouraSilva: https://github.com/PedalController/MidiPedalController
+ZDownload: https://github.com/fuzboxz/zdownload
+
+Zoom-dev midi docs: https://github.com/zoom-dev/MIDIDocs
+
+PhilDaThrill: https://github.com/PhilDaThrill/MultistompMidi
 
 Decent editors:
 
