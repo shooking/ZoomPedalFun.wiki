@@ -21,7 +21,11 @@ FXM_PN | F0 52 00 5B 31 ${hexFX} ${hexParam} ${hexValueLow} ${hexValueHigh} F7 |
 Tempo Lowest  | F0 52 00 5B 31 0C 02 28 00 F7 | 40 BPM | lowest tempo
 Tempo Highest | F0 52 00 5B 31 0C 02 7A 01 F7 |250 BPM | highest tempo
 
+# G5 Patches
 
+There are 297 patches that store the (up to) 9 FX, On/Off state.
+3 patches per bank - selected via footswitch 1, 2, 3.
+Banks are numbered 1 - 99.
 
 # G5 FXM_ID
 
