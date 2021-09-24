@@ -21,9 +21,11 @@ FXM_PN | F0 52 00 5B 31 ${hexFX} ${hexParam} ${hexValueLow} ${hexValueHigh} F7 |
 Tempo Lowest  | F0 52 00 5B 31 0C 02 28 00 F7 | 40 BPM | lowest tempo
 Tempo Highest | F0 52 00 5B 31 0C 02 7A 01 F7 |250 BPM | highest tempo
 CTL Switch Dest | F0 52 00 5B 31 09 03 00 00 F7 | | NO ASSIGN
-CTL Switch Dest | F0 52 00 5B 31 09 03 01 00 F7 | | THRU 1
-CTL Switch Dest | F0 52 00 5B 31 09 03 02 00 F7 | | THRU 2
-CTL Switch Dest | F0 52 00 5B 31 09 03 03 00 F7 | | ZNR. Table below
+CTL Switch Dest | F0 52 00 5B 31 09 03 01 00 F7 | | FX1
+CTL Switch Dest | F0 52 00 5B 31 09 03 02 00 F7 | | FX2 etc
+CTL Switch Dest | F0 52 00 5B 31 09 03 0a 00 F7 | | TAP TEMPO
+CTL Switch Dest | F0 52 00 5B 31 09 03 0b 00 F7 | | BYPASS/NUTE
+
 
 
 
