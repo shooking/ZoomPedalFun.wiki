@@ -24,7 +24,9 @@ CTL Switch Dest | F0 52 00 5B 31 09 03 00 00 F7 | | NO ASSIGN
 CTL Switch Dest | F0 52 00 5B 31 09 03 01 00 F7 | | FX1
 CTL Switch Dest | F0 52 00 5B 31 09 03 02 00 F7 | | FX2 etc
 CTL Switch Dest | F0 52 00 5B 31 09 03 0a 00 F7 | | TAP TEMPO
-CTL Switch Dest | F0 52 00 5B 31 09 03 0b 00 F7 | | BYPASS/NUTE
+CTL Switch Dest | F0 52 00 5B 31 09 03 0b 00 F7 | | BYPASS/MUTE
+CTL Switch Dest | F0 52 00 5B 31 09 04 00 00 F7 | Sometimes a 2nd param| Delay. Hold
+CTL Switch Dest | F0 52 00 5B 31 09 04 01 00 F7 | Sometimes a 2nd param| Delay. HoinputMute
 
 
 
