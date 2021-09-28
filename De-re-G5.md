@@ -40,6 +40,22 @@ There are 297 patches that store the (up to) 9 FX, On/Off state.
 3 patches per bank - selected via footswitch 1, 2, 3.
 Banks are numbered 1 - 99.
 
+Unpacked Patch
+
+Byte index 0 - 138  | name | range            | Comments
+:---- | :-------------| :---------------------| :---------------------------------------
+0   | FX1 ID | ?? | bit 0 is OnOff state
+1   | FX1 P1 | b1 - 7 | value shifted left. Continued in next byte
+2   | FX1 P1 | b0 - 4 | check it is 12 bits
+12   | FX2 ID | ?? | bit 0 is OnOff state
+24   | FX3 ID | ?? | bit 0 is OnOff state
+36   | FX4 ID | ?? | bit 0 is OnOff state
+48   | FX5 ID | ?? | bit 0 is OnOff state
+60   | FX6 ID | ?? | bit 0 is OnOff state
+72   | FX7 ID | ?? | bit 0 is OnOff state
+84   | FX8 ID | ?? | bit 0 is OnOff state
+108   | Patch Volume | 0 - 120 | full byte
+
 # G5 FXM_ID
 
 Sysex String                     | Comments
