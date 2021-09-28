@@ -13,7 +13,7 @@ EditorOn  | f0 52 00 5B **50** f7                | | Turn Editor mode on so Zoom
 EditorOff | f0 52 00 5B **51** f7                | | Turn Editor mode off
 Signal Flow | F0 52 00 5B 31 0C 03 00 00 F7      | | Left to right (so FX1 flows into FX2)
 Signal Flow | F0 52 00 5B 31 0C 03 01 00 F7      | | Right to left (so FXN flows into FX(N-1))
-SelectPatch1 | B0 00 00 B0 20 bn C0 00 | bn is bank number. Recall 99 banks of 3 patches | Patch 1 of 3 in a bank
+SelectPatch1 | B0 00 00 B0 20 bn C0 00 | bn is bank number hex 00 - 62. Recall 99 banks of 3 patches | Patch 1 of 3 in a bank
 SelectPatch2 | B0 00 00 B0 20 bn C0 01 | | Patch 2 of 3 in a bank
 SelectPatch3 | B0 00 00 B0 20 bn C0 02 | | Patch 3 of 3 in a bank
 GetCurrentPatch | F0 52 00 5B 29 F7 | F0 52 00 5B 28 ... data ... F7 | Returns current patch in raw format. 164 bytes
