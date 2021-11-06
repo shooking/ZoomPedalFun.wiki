@@ -39,7 +39,7 @@ FXM_PN | F0 52 00 6E 64 03 00 ${hexFX} ${hexParam} ${hexValueLow} ${hexValueHigh
 FX_M1_M2_Values | F0 52 00 6E 64 02 ${hexFXStart} ${hexFXEnd} 00 F7 | | Returns an ASCII representation of FX params from Start to End. Best to call GetMoreData before hand to flush buffer.
 PatchVol | f0 52 00 6e 64 03 00 0a 00 vv 00 00 00 00 f7 | | vv is volume in hex
 FXM_Delete | F0 52 00 6E 64 03 00 ${hexFX} 01 00 00 00 00 00 F7 | | Deletes FX at slot.
-FXM_ID | F0 52 00 6E 64 03 00 ${hexSlot} ${OnOff} ${hexFXValueLow} ${hexFXValueHigh} 00 ${hexGroupVal} 00 F7 | | Example (current) ./FXM_ID.sh 3 64 384 sets FX3 to Dual Comp. NOTE I am likely to change the definitions here. Look at the code for more details.
+FXM_ID | F0 52 00 6E 64 03 00 ${hexSlot} ${OnOff} ${hexFXValueLow} ${hexFXValueHigh} 00 ${hexGroupValLow} ${hexGroupValHigh} F7 | | Example (current) ./FXM_ID.sh 3 64 384 sets FX3 to Dual Comp. NOTE I am likely to change the definitions here. Look at the code for more details.
 GetAllFX | See Below | | Raw dump of FX's and their parameters on pedal.
 CaptureFXCycle.sh | See Below | | Iterates around the FX params. Quite neat.
 Initiate | F0 52 00 6E 64 04 F7 | | Initiate - must be in PC mode
