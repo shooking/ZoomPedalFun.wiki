@@ -31,7 +31,7 @@ patch 10 | | b0 00 00 b0 20 00 c0 00 | load patch 10
 patch 11 | | b0 00 00 b0 20 00 c0 01 | load patch 11
 patch 21 | | b0 00 00 b0 20 01 c0 01 | load patch 21 etc
 LoadPatch | B0 00 00 B0 20 ${hexHigh} 00 C0 ${hexLow} | i.e. B0 00 00 B0 20 ${hexHigh} 00 C0 ${hexLow} | hexLow is low byte of Patch - 10. hexHigh is (Patch - 10)/10. Patches on B1XFour are 10 .. 59 on display
-GetCurrentPatch | F0 52 00 63 29 F7 | F0 52 00 6e 28 ... data ... F7 | Returns current patch in raw format. More on this later. NOTE: You need to have EditorModeOn to see the data!
+GetCurrentPatch | F0 52 00 6e 29 F7 | F0 52 00 6e 28 ... data ... F7 | Returns current patch in raw format. More on this later. NOTE: You need to have EditorModeOn to see the data!
 GetPatch | F0 52 00 6E 46 00 00 00 00 ${hexPatch} 00 F7 | f0 52 00 6e 45 ... | Returns given patch (value -1 as hex) in raw format
 GetPatchBankPgm | F0 52 00 6E 09 00 00 00 00 ${hexPatch} 00 f7 | f0 52 00 6e 08 ... | Will revisit the difference between the current, 09 and 46 formats.
 FXM_OnOff | F0 52 00 6E 64 03 00 ${hexFX} 00 ${OnOff} 00 00 00 00 F7 | | 7th byte is FX slot 1 - 5 => 0 - 4, 9th byte is 0 for off, 1 for on.
