@@ -89,3 +89,76 @@ p_33_051.bin
 You could trial, at your own risk, on your Zoom pedal. Change the Device ID.
 I have done this on my Zoom B1XFour and G1XFour. Clearly Zoom is adding more commands with the new pedals.
 This is positive - better functionality BUT since they do not open it up it is also a little frustrating.
+
+# Unpacking Zoom Sysex
+
+Here is an example of the input (raw from the file and as handled by g200kg and sixeight).
+Nothing wrong with playing with the raw bits - we have to do it anyhow in unpacked space - but I think the parameter patterns are easier to see in unpacked space.
+
+```
+Infile: currentPatch.bin
+INPUT
+f0 52 00 61 28 
+08 49 00 00 64 00 04 00 08 0a 50 52 00 42 09 00 
+00 00 00 00 00 11 00 00 40 50 03 78 00 23 50 10 
+00 60 19 00 00 00 00 00 00 00 75 00 00 4c 01 1c 
+00 00 33 00 00 00 00 00 00 00 00 00 00 00 01 00 
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 01 00 00 00 00 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 01 00 00 00 00 00 00 00 00 
+00 00 00 00 00 00 00 00 08 00 00 00 40 0c 05 45 
+00 6d 70 74 79 20 20 20 00 20 20 00 f7 
+Empty     
+
+
+FXID[1] (ON) =  73 (49), GROUPID = 2 (02)
+
+	P1 =    7 (07)	P2 =    1 (01)	P3 =   20 (14)	P4 =   37 (25)	P5 =    5 (05)	P6 =   40 (28)	P7 =  148 (94)	P8 =    0 (00)	P9 =    0 (00)
+
+FXID[2] (ON) =  17 (11), GROUPID = 0 (00)
+
+	P1 =   30 (1e)	P2 =   30 (1e)	P3 =   70 (46)	P4 =    5 (05)	P5 =    1 (01)	P6 =  150 (96)	P7 =    1 (01)	P8 =    0 (00)	P9 =    0 (00)
+
+FXID[3] (ON) = 117 (75), GROUPID = 6 (06)
+
+	P1 =   10 (0a)	P2 =    7 (07)	P3 =  102 (66)	P4 =    0 (00)	P5 =    0 (00)	P6 =    0 (00)	P7 =    0 (00)	P8 =    0 (00)	P9 =    0 (00)
+
+FXID[4] (ON) =   1 (01), GROUPID = 0 (00)
+
+	P1 =    0 (00)	P2 =    0 (00)	P3 =    0 (00)	P4 =    0 (00)	P5 =    0 (00)	P6 =    0 (00)	P7 =    0 (00)	P8 =    0 (00)	P9 =    0 (00)
+
+FXID[5] (ON) =   1 (01), GROUPID = 0 (00)
+
+	P1 =    0 (00)	P2 =    0 (00)	P3 =    0 (00)	P4 =    0 (00)	P5 =    0 (00)	P6 =    0 (00)	P7 =    0 (00)	P8 =    0 (00)	P9 =    0 (00)
+NumFX =  0 (00)
+
+Volume =  0 (00)
+
+TapTempo = 40 (28)
+0c 05
+
+OUTPUT
+
+49 00 00 e4 00 04 00 0a 50 52 80 42 09 00 00 00 00 00 
+11 00 00 d0 03 78 00 23 50 10 60 19 00 00 00 00 00 00 
+75 00 00 4c 01 1c 00 33 00 00 00 00 00 00 00 00 00 00 
+01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+c0 0c 05 45 6d 70 74 79 20 20 20 20 20 00 
+
+```
+
+# To Do
+
+Allow patching of tempo, FXID etc.
+NOTE: if you just want to change a parameters value then you can do this directly with Sysex.
+I havent found yet if it is possible to set the FXID/GID - this is possible on the more modern pedals.
+On a B1On you can set the FXID but these leads to errors because I havent found how to set the GID.
+So far I have not found the MS-70 to respond.
+I will be correlating the "on pedal" patches with the ZDLs I have extracted from Zoom firmware
+NOTE: my pedals is some 2.x version with added FX. However, the official firmware updater is for a MS-50 pedal!
+And doesnt have as many FX. BUT I do have the Zoom Effects Manager and will be comparing values there.
+
+I know how to set the tempo in unpacked space. Need to repack and send that.
+FXID/GID - I can derive what is changing (and hence how the repacked raw sysex) but I would like to see if the IDs I derive from the ZDLs is encoded some how.
