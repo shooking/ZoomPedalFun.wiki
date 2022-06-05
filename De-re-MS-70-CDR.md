@@ -20,6 +20,19 @@ GetPatch | F0 52 00 61 09 00 00 ${hexPatch} F7 | f0 52 00 65 08 ... | Returns gi
 FXM_OnOff | F0 52 00 61 31 (M-1) 00 (00 or 01) 00 F7 | | 6th byte is FX slot 1 - 5 => 0 - 4, 8th byte is 0 for off, 1 for on.
 FXM_PN | F0 52 00 61 31 ${hexFX} ${hexParam} ${hexValueLow} ${hexValueHigh} F7 | | 6th byte is FX slot 1 - 5 => 0 - 4, 7th byte is parameter + 1, bytes 8 & 9 are low and high bytes of Parameter values
 
+# NOTES
+
+I have not found a patch volume yet - this exists on other Zoom pedals. Maybe I havent looked hard enough or maybe it doesnt have one?
+
+I have found patch tempo - and this is very bizarre. If you watch the pedal with a sniffer you can see the standard (MS-70 variant) sysex is sent. However, if you replay this the pedal does not accept the input. It is possible to patch the patch to do this. To fully explain this will require some text - and likely I will make a YouTube video about it.
+
+Basically, all of the current patch reversing engineering efforts miss the "8 midi bytes encode 7 x 8 bit values" trick. So if you look at g200kg's excellent write up the model used is way to complex. If you unpack the sysex stream from the pedal then the tempo is spread over bytes 109 and 110. Where are these bytes? Well you ignore the first 5 (they are 'hi there - I am a Zoom patch dump', unpack and there they are. I will be writing a program to create Zoom patches.
+
+# FX format is ZDL
+
+This appears to be Zoom's first generation FX format. The G1XFour et all use ZD2 (Zoom Device version 2.00).
+I have written Python programs that can pull out the ZDLs from firmware, create JSON format for the parameters in MIDI format ... ie 0, 1, ... mmax rather than what the pedal displays. Some bugs to iron out. Alas I have not found yet how to get the data from the pedal (as Mungewell discovered for the Zooom G1Four class of pedals). 
+
 # MS-70 CDR On Probe Sysex Strings
 
 Here I used a command to probe if I get a response from the B1On for a given pattern.
@@ -58,10 +71,10 @@ done
 
 
 The above writes out files of the form p_dec_hex.bin.
-Here's the listing from a B1On.
+Here's the listing from a MS-70 CDR.
 
 ```
-pi@raspberrypi:~/Software/ZoomPedalB1ON $ ls -1 p_*
+pi@raspberrypi:~/Software/ZoomPedalMS70CDR $ ls -1 p_*
 p_01_001.bin
 p_04_004.bin
 p_05_005.bin
@@ -71,7 +84,6 @@ p_16_022.bin
 p_29_041.bin
 p_2b_043.bin
 p_33_051.bin
-p_41_065.bin
 ```
 
 You could trial, at your own risk, on your Zoom pedal. Change the Device ID.
