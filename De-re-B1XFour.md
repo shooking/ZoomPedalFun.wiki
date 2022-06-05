@@ -15,6 +15,7 @@ I have checked the B1XFour / G1XFour but I cannot know how you apply these. I ta
 Function  | Sysex String                     | Returns  | Comments
 :-------- | :------------------------------- | :------- | :-------------------------------------------------------------------------
 Identify  | f0 7e 00 06 01 f7                | f0 7e 00 06 02 52 **6e** 00  00 00 **32 2e 30 30** f7  | ****Universal String responds with model ID and firmware version
+NumPatches/size  | f0 52 00 6E **07** f7                | f0 52 00 6e 06 32 00 78  05 f7 | 0x32 = 50 patches, 0x7805 =0x578 = patch size
 EditorOn  | f0 52 00 6E **50** f7                | | Turn Editor mode on so Zoom pedal spits out some content
 EditorOff | f0 52 00 6E **51** f7                | | Turn Editor mode off
 PCModeOn  | f0 52 00 6E **52** f7                | | Turn PC mode on - allows USB file transfer etc
