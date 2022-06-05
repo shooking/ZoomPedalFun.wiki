@@ -6,6 +6,7 @@ These are the gratuitous "does useful stuff" strings I have found (either found 
 Function  | Sysex String                     | Returns  | Comments
 :-------- | :------------------------------- | :------- | :-------------------------------------------------------------------------
 Identify  | f0 7e 00 06 01 f7                | f0 7e 00 06 02 52 **61** 00  00 00 **32 2e 31 30** f7  | ****Universal String responds with model ID and firmware version. In this case 2.13
+NumPatches | f0 52 00 61 *07* f7 | f0 52 00 61 06 32 00 7a  00 f7 | 0x32 = 50..num patches on pedal 0x7a=122 patch size
 EditorOn  | f0 52 00 61 **50** f7                | | Turn Editor mode on so Zoom pedal spits out some content
 EditorOff | f0 52 00 61 **51** f7                | | Turn Editor mode off
 PCModeOn  |                 | | Not implemented on MS-70 CDR? Let me know if you find it
