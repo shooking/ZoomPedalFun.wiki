@@ -31,12 +31,13 @@ I have subsequently learnt that often the Zoom doesnt respond BUT you are changi
 More on that as I write it up - only just found how to detect this myself.
 
 ```
-pi@raspberrypi:~/Software/ZoomPedalB1ON $ more probeSysexCmd.sh 
+pi@raspberrypi:~/Software/ZoomPedalMS70CDR $ more probeSysexCmd.sh 
 #!/bin/bash -x
 
 export MIDI_DEV=`amidi -l | grep ZOOM | awk '{print $2}'`
 ./EditorOn.sh
-./PCModeOn.sh
+# no PC mode on a MS-70 CDR?
+# ./PCModeOn.sh
 for i in {0..127}
 do
 	fs=`printf "%03d" $i`
@@ -52,8 +53,7 @@ do
 	fi
 	./EditorOn.sh
 done
-./PCModeOff.sh
-
+#./PCModeOff.sh
 ```
 
 
