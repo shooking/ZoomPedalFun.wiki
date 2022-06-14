@@ -16,7 +16,7 @@ TunerModeOff | B0 4A 00  | |
 GetMoreData | F0 52 00 61 60 05 00 F7 | whats in buffer | seems to flush the current buffer. Useful for getting clean data 
 CurrentBankNumber | f0 52 00 61 33 f7 | i.e. b0 00 00 b0 20 00 c0 00 | Midi CC of the current patch
 LoadPatch | C0 ${hexLow} | i.e. C0 15 | hexLow is one less than the physical patch. Patch one is hex 0. Patch 33 is hex 0x20
-StorePatch | f0 52 00 61 32 01 00 00 ${patch} 00 00 00 00 00 f7 | i.e. 15 | patch is hex value for which patch to store
+StorePatch | f0 52 00 61 32 01 00 00 ${patch} 00 00 00 00 00 f7 | i.e. 15 | Store current data into patch. Like a "copy". Patch is hex value for which patch to store
 GetCurrentPatch | F0 52 00 61 29 F7 | F0 52 00 61 28 ... data ... F7 | Returns current patch in raw format. More on this later
 GetPatch | F0 52 00 61 09 00 00 ${hexPatch} F7 | f0 52 00 65 08 ... | Returns given patch (value -1 as hex) in raw format
 FXM_OnOff | F0 52 00 61 31 (M-1) 00 (00 or 01) 00 F7 | | 6th byte is FX slot 1 - 5 => 0 - 4, 8th byte is 0 for off, 1 for on.
