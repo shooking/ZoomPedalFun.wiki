@@ -51,6 +51,10 @@ Get_Current_PTCF | F0 52 00 6E 64 13 F7 | | Return current patch in PTCF format
 FXM_DelAndShiftLeft | F0 52 00 6E 64 03 00 0A 08 nn 00 00 00 00 F7 | | deletes FX in SLOT nn and left shifts remaining FX
 FX Display Window | F0 52 00 6E 64 03 00 0A 01 PP 00 00 00 00 F7 | | Move FX windows to PP + 1
 
+# Derived List of FX
+
+see [LIST OF FX](https://github.com/mungewell/zoom-zt2/issues/36)
+
 # B1XFour Probe Sysex Strings
 
 Here I used a command to probe if I get a response from the B1XFour for a given pattern.
