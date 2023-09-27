@@ -46,6 +46,7 @@ CaptureFXCycle.sh | See Below | | Iterates around the FX params. Quite neat.
 Initiate | F0 52 00 6E 64 04 F7 | | Initiate - must be in PC mode
 GetNext | F0 52 00 6E 64 05 F7 | | Get next FX, keep going
 End | F0 52 00 6E 64 07 F7 | note keep calling GetNext until you RECEIVE End | End iteration
+GetScaleFactor | F0 52 00 6E 64 11 F7 | f0 52 00 6e 64 10 +7a +01 04 04 00 f7 | Return DSP Scale factor in bytes 7 and 8. b8*128 + b7
 Get_Current_PTCF | F0 52 00 6E 64 13 F7 | | Return current patch in PTCF format
 FXM_DelAndShiftLeft | F0 52 00 6E 64 03 00 0A 08 nn 00 00 00 00 F7 | | deletes FX in SLOT nn and left shifts remaining FX
 FX Display Window | F0 52 00 6E 64 03 00 0A 01 PP 00 00 00 00 F7 | | Move FX windows to PP + 1
