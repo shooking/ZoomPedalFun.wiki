@@ -46,9 +46,9 @@ CaptureFXCycle.sh | See Below | | Iterates around the FX params. Quite neat.
 Initiate | F0 52 00 6E 64 04 F7 | | Initiate - must be in PC mode
 GetNext | F0 52 00 6E 64 05 F7 | | Get next FX, keep going
 End | F0 52 00 6E 64 07 F7 | note keep calling GetNext until you RECEIVE End | End iteration
-Get_Current_PTCF | F0 52 00 6E 64 13 F7 | Return current patch in PTCF format
+Get_Current_PTCF | F0 52 00 6E 64 13 F7 | | Return current patch in PTCF format
 FXM_DelAndShiftLeft | F0 52 00 6E 64 03 00 0A 08 nn 00 00 00 00 F7 | | deletes FX in SLOT nn and left shifts remaining FX
-FX Display Window | F0 52 00 6E 64 03 00 0A 01 PP 00 00 00 00 F7 | Move FX windows to PP + 1
+FX Display Window | F0 52 00 6E 64 03 00 0A 01 PP 00 00 00 00 F7 | | Move FX windows to PP + 1
 
 # B1XFour Probe Sysex Strings
 
